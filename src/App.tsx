@@ -63,7 +63,7 @@ export default function App({ guestName = null }: { guestName?: string | null })
   }
 
   // Set the wedding date for the countdown
-  const weddingDate = new Date("2027-03-22T15:30:00");
+  const weddingDate = new Date("2027-01-20T09:30:00+05:30");
 
   return (
     <div className="font-sans text-brand-mocha bg-brand-champagne bg-texture-paper overflow-hidden selection:bg-brand-gold/20">
@@ -138,7 +138,7 @@ export default function App({ guestName = null }: { guestName?: string | null })
       <footer className="py-12 bg-white/90 border-t border-brand-gold/20 text-center relative overflow-hidden mt-6">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-brand-gold/10 blur-[80px] rounded-full pointer-events-none" />
         <Heart className="w-6 h-6 mx-auto mb-6 text-brand-gold fill-brand-gold/20" />
-        <p className="font-display text-4xl sm:text-5xl text-brand-mocha mb-2">{WEDDING.brideName} & {WEDDING.groomName}</p>
+        <p className="font-display text-4xl sm:text-5xl text-brand-mocha mb-2">{WEDDING.groomName} & {WEDDING.brideName}</p>
         <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.4em] font-sans text-brand-sand font-semibold block mb-8">
           {WEDDING.dateLabel}
         </span>

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { CheckCircle, Loader2, Heart, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { submitToSheet } from '../lib/sheets';
+import { WEDDING } from '../config/wedding';
 
 type Attendance = 'Attending' | 'Not Attending';
 
@@ -71,7 +72,7 @@ export const RSVPForm: React.FC<{ guestName?: string | null }> = ({ guestName })
           </h2>
           
           <p className="text-brand-sand/90 font-serif text-lg leading-relaxed mb-6">
-            Your presence means the world to us. Please kindly let us know if you will be able to join our celebration.
+            Your presence means the world to us. Regrets only — kindly let us know by {WEDDING.rsvpBy} if you are unable to attend.
           </p>
 
           <div className="w-12 h-[1px] bg-brand-gold/50 mx-auto lg:mx-0" />

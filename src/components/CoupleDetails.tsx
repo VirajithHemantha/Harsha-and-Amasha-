@@ -22,7 +22,7 @@ export const CoupleDetails: React.FC = () => {
             <div className="w-12 sm:w-20 h-[1px] bg-gradient-to-l from-transparent to-brand-mocha/60" />
           </div>
           <h2 className="text-5xl sm:text-7xl font-display text-brand-mocha tracking-tight drop-shadow-sm">
-            {WEDDING.brideName} <span className="italic text-brand-mocha font-light mx-2">&</span> {WEDDING.groomName}
+            {WEDDING.groomName} <span className="italic text-brand-mocha font-light mx-2">&</span> {WEDDING.brideName}
           </h2>
         </motion.div>
       </div>
@@ -40,7 +40,7 @@ export const CoupleDetails: React.FC = () => {
             <img src="/images/couple/groom.jpg" alt={WEDDING.groomName} className="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover object-[50%_20%] border-4 border-white shadow-[0_10px_30px_rgba(183,110,121,0.25)] ring-1 ring-brand-gold/40 mb-5" />
             <span className="text-brand-mocha uppercase tracking-[0.4em] text-[10px] font-bold mb-3 block">The Groom</span>
             <h3 className="text-4xl sm:text-5xl font-display text-brand-mocha mb-2 drop-shadow-sm">{WEDDING.groomName}</h3>
-            <p className="text-brand-sand/90 font-serif italic text-base sm:text-lg">Son of Mr. Robert Sterling<br />& Mrs. Margaret Sterling</p>
+            <p className="text-brand-sand/90 font-serif italic text-base sm:text-lg">Son of {WEDDING.groomParents[0]}<br />& {WEDDING.groomParents[1]}</p>
           </div>
           <div className="hidden lg:flex justify-end mt-8">
             <Heart className="w-6 h-6 text-brand-gold/60 fill-brand-gold/20 transform hover:scale-110 transition-transform cursor-pointer" />
@@ -65,7 +65,7 @@ export const CoupleDetails: React.FC = () => {
                 e.currentTarget.src = "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=800&h=1000";
                 e.currentTarget.onerror = null;
               }}
-              alt={`${WEDDING.brideName} and ${WEDDING.groomName}`}
+              alt={`${WEDDING.groomName} and ${WEDDING.brideName}`}
               className="w-full h-full object-cover scale-[1.2] lg:scale-[1.15] object-[62%_30%] transition-transform duration-[1.5s] ease-out group-hover:scale-[1.25] lg:group-hover:scale-[1.2]"
             />
             {/* Elegant inner shadow & overlay */}
@@ -95,7 +95,7 @@ export const CoupleDetails: React.FC = () => {
             <img src="/images/couple/bride.jpg" alt={WEDDING.brideName} className="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover object-[50%_15%] border-4 border-white shadow-[0_10px_30px_rgba(183,110,121,0.25)] ring-1 ring-brand-gold/40 mb-5" />
             <span className="text-brand-mocha uppercase tracking-[0.4em] text-[10px] font-bold mb-3 block">The Bride</span>
             <h3 className="text-4xl sm:text-5xl font-display text-brand-mocha mb-2 drop-shadow-sm">{WEDDING.brideName}</h3>
-            <p className="text-brand-sand/90 font-serif italic text-base sm:text-lg">Daughter of Mr. Charles Kensington<br />& Mrs. Victoria Kensington</p>
+            <p className="text-brand-sand/90 font-serif italic text-base sm:text-lg">Daughter of {WEDDING.brideParents[0]}<br />& {WEDDING.brideParents[1]}</p>
           </div>
           <div className="hidden lg:flex justify-start mt-8">
             <Heart className="w-6 h-6 text-brand-gold/60 fill-brand-gold/20 transform hover:scale-110 transition-transform cursor-pointer" />

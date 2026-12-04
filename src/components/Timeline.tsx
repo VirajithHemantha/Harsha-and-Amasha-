@@ -1,13 +1,11 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Heart, Music, Camera, Utensils, PartyPopper } from 'lucide-react';
+import { Heart, Sparkles, PartyPopper } from 'lucide-react';
 
 const events = [
-  { time: '03:00 PM', title: 'Guest Arrival at Church', icon: Heart, desc: 'Welcoming our loved ones to St. Mary\'s Cathedral, Colombo' },
-  { time: '03:30 PM', title: 'Wedding Ceremony', icon: Music, desc: 'The sacred exchange of vows at the cathedral' },
-  { time: '07:00 PM', title: 'Reception Begins', icon: PartyPopper, desc: 'Welcome to ITC Rathnadeepa, Colombo' },
-  { time: '08:00 PM', title: 'Wedding Feast', icon: Utensils, desc: 'A grand celebratory dinner' },
-  { time: '09:30 PM', title: 'Cake Cutting', icon: Camera, desc: 'Sweet moments and photographs' },
+  { time: '09:00 AM', title: 'Guest Arrival', icon: Heart, desc: 'Welcoming our loved ones to Grand Monarch, Tuscany Hall, Thalawathugoda' },
+  { time: '09:30 AM', title: 'Poruwa Ceremony', icon: Sparkles, desc: 'The traditional Poruwa ceremony uniting our two families' },
+  { time: '03:30 PM', title: 'Celebration Concludes', icon: PartyPopper, desc: 'Thank you for celebrating this beautiful day with us' },
 ];
 
 export const Timeline: React.FC = () => {
