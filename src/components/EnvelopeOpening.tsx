@@ -20,13 +20,15 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
   };
 
   return (
-    <div className="fixed inset-0 bg-[#061e14] z-[100] flex items-center justify-center overflow-hidden">
+    <div className="fixed inset-0 bg-[#3d2328] z-[100] flex items-center justify-center overflow-hidden">
       <video
         ref={videoRef}
         src="/images/greenopening.mp4"
         className="absolute w-full h-full object-cover transition-opacity duration-1000"
         style={{ opacity: isPlaying ? 1 : 0.3 }}
         playsInline
+        preload="auto"
+        muted
         onEnded={handleVideoEnd}
       />
       
@@ -41,7 +43,7 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
             <div className="w-[1px] h-24 bg-gradient-to-b from-transparent to-brand-gold/50 mb-8" />
             <button
               onClick={handleStart}
-              className="px-10 py-4 bg-transparent border border-brand-gold/40 text-brand-gold font-sans uppercase tracking-[0.4em] text-xs hover:bg-brand-gold hover:text-white transition-all duration-700 rounded-full shadow-[0_0_30px_rgba(197,160,89,0.1)]"
+              className="px-10 py-4 bg-transparent border border-brand-gold/40 text-brand-gold font-sans uppercase tracking-[0.4em] text-xs hover:bg-brand-gold hover:text-white transition-all duration-700 rounded-full shadow-[0_0_30px_rgba(183,110,121,0.1)]"
             >
               Open Invitation
             </button>

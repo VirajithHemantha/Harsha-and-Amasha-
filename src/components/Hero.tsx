@@ -2,8 +2,9 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { Sparkles, Heart } from 'lucide-react';
 import { FloatingPetals } from './FloatingPetals';
+import { WEDDING } from '../config/wedding';
 
-export const Hero: React.FC = () => {
+export const Hero: React.FC<{ guestName?: string | null }> = ({ guestName }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 1000], [0, 400]);
@@ -19,10 +20,10 @@ export const Hero: React.FC = () => {
         style={{ y: y1, scale }}
       >
         <img
-          src="/images/a.jpg"
-          alt="Samadhi and Madhawa"
+          src="/images/couple/couple-walk.jpg"
+          alt={`${WEDDING.brideName} and ${WEDDING.groomName}`}
           className="w-full h-full object-cover opacity-90"
-          style={{ objectPosition: 'center 20%' }}
+          style={{ objectPosition: 'center 35%' }}
         />
         {/* Soft elegant gradient overlays to ensure text readability & premium feel */}
         <div className="absolute inset-0 bg-gradient-to-t from-white via-white/30 to-white/50" />
@@ -36,26 +37,26 @@ export const Hero: React.FC = () => {
       {/* Corner Ornaments */}
       <div className="absolute top-6 left-6 w-12 h-12 pointer-events-none z-10 hidden sm:block opacity-60">
         <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-          <path d="M5,5 L5,25 C5,15 15,5 25,5 L5,5 Z" fill="none" stroke="#c5a059" strokeWidth="1"/>
-          <circle cx="5" cy="5" r="2" fill="#c5a059" />
+          <path d="M5,5 L5,25 C5,15 15,5 25,5 L5,5 Z" fill="none" stroke="#b76e79" strokeWidth="1"/>
+          <circle cx="5" cy="5" r="2" fill="#b76e79" />
         </svg>
       </div>
       <div className="absolute top-6 right-6 w-12 h-12 pointer-events-none z-10 hidden sm:block opacity-60" style={{ transform: 'scaleX(-1)' }}>
         <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-          <path d="M5,5 L5,25 C5,15 15,5 25,5 L5,5 Z" fill="none" stroke="#c5a059" strokeWidth="1"/>
-          <circle cx="5" cy="5" r="2" fill="#c5a059" />
+          <path d="M5,5 L5,25 C5,15 15,5 25,5 L5,5 Z" fill="none" stroke="#b76e79" strokeWidth="1"/>
+          <circle cx="5" cy="5" r="2" fill="#b76e79" />
         </svg>
       </div>
       <div className="absolute bottom-6 left-6 w-12 h-12 pointer-events-none z-10 hidden sm:block opacity-60" style={{ transform: 'scaleY(-1)' }}>
         <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-          <path d="M5,5 L5,25 C5,15 15,5 25,5 L5,5 Z" fill="none" stroke="#c5a059" strokeWidth="1"/>
-          <circle cx="5" cy="5" r="2" fill="#c5a059" />
+          <path d="M5,5 L5,25 C5,15 15,5 25,5 L5,5 Z" fill="none" stroke="#b76e79" strokeWidth="1"/>
+          <circle cx="5" cy="5" r="2" fill="#b76e79" />
         </svg>
       </div>
       <div className="absolute bottom-6 right-6 w-12 h-12 pointer-events-none z-10 hidden sm:block opacity-60" style={{ transform: 'scale(-1, -1)' }}>
         <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-          <path d="M5,5 L5,25 C5,15 15,5 25,5 L5,5 Z" fill="none" stroke="#c5a059" strokeWidth="1"/>
-          <circle cx="5" cy="5" r="2" fill="#c5a059" />
+          <path d="M5,5 L5,25 C5,15 15,5 25,5 L5,5 Z" fill="none" stroke="#b76e79" strokeWidth="1"/>
+          <circle cx="5" cy="5" r="2" fill="#b76e79" />
         </svg>
       </div>
 
@@ -91,12 +92,24 @@ export const Hero: React.FC = () => {
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[140%] bg-white/40 blur-[50px] sm:blur-[80px] rounded-full pointer-events-none" />
 
             <h1 className="relative text-6xl sm:text-[7rem] lg:text-[9.5rem] font-display text-brand-mocha leading-[1.1] sm:leading-[0.9] drop-shadow-sm">
-              Eleanor <br className="sm:hidden" />
+              {WEDDING.brideName} <br className="sm:hidden" />
               <span className="text-brand-gold italic font-light mx-2 sm:mx-6 text-5xl sm:text-[6rem] lg:text-[8rem] inline-block -translate-y-2 sm:-translate-y-6">&</span>
               <br className="sm:hidden" />
-              Alexander
+              {WEDDING.groomName}
             </h1>
           </div>
+
+          {guestName && (
+            <div className="relative mb-6 sm:mb-8 px-4 max-w-2xl">
+              <p className="text-base sm:text-xl font-serif italic text-brand-mocha leading-relaxed drop-shadow-[0_2px_4px_rgba(255,255,255,0.6)]">
+                We cordially invite{' '}
+                <span className="not-italic font-display font-semibold text-rose-gold text-xl sm:text-3xl whitespace-nowrap">
+                  {guestName}
+                </span>{' '}
+                to celebrate our special day with us.
+              </p>
+            </div>
+          )}
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-12 sm:mb-16">
             <div className="hidden sm:block h-[1px] w-20 bg-gradient-to-r from-transparent to-brand-gold/40" />
@@ -109,7 +122,7 @@ export const Hero: React.FC = () => {
           {/* Enhanced Date pill with premium glass effect */}
           <div className="inline-block relative group mt-4 sm:mt-8 w-full sm:w-auto px-4 sm:px-0">
             <div className="absolute -inset-1 bg-gradient-to-r from-brand-gold/40 via-brand-gold-light/40 to-brand-gold/40 rounded-full blur-[8px] opacity-70 group-hover:opacity-100 transition duration-1000 group-hover:duration-300 transform group-hover:scale-105" />
-            <div className="relative px-4 sm:px-12 py-3 sm:py-5 bg-white/70 backdrop-blur-lg border border-brand-gold/50 rounded-full shadow-[0_8px_30px_rgba(197,160,89,0.15)] overflow-hidden whitespace-nowrap flex items-center justify-center">
+            <div className="relative px-4 sm:px-12 py-3 sm:py-5 bg-white/70 backdrop-blur-lg border border-brand-gold/50 rounded-full shadow-[0_8px_30px_rgba(183,110,121,0.15)] overflow-hidden whitespace-nowrap flex items-center justify-center">
               <div className="absolute inset-0 bg-gradient-to-b from-white/60 to-transparent pointer-events-none" />
               <span className="relative text-[16px] sm:text-3xl font-serif text-brand-mocha tracking-[0.2em] sm:tracking-[0.4em] font-medium drop-shadow-sm flex items-center gap-2 sm:gap-3 whitespace-nowrap">
                 <Sparkles className="w-3 h-3 sm:w-4 sm:h-4 text-brand-gold flex-shrink-0" />

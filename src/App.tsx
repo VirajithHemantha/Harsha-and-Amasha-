@@ -14,8 +14,9 @@ import { Countdown } from './components/Countdown';
 import { RSVPForm } from './components/RSVPForm';
 import { WishesSection } from './components/WishesSection';
 import { DecorativeDivider } from './components/DecorativeDivider';
+import { WEDDING } from './config/wedding';
 
-export default function App() {
+export default function App({ guestName = null }: { guestName?: string | null }) {
   const [showInvitation, setShowInvitation] = useState(false);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -74,45 +75,45 @@ export default function App() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 1, duration: 1 }}
         onClick={toggleMusic}
-        className="fixed top-6 right-6 z-50 w-12 sm:w-14 h-12 sm:h-14 bg-white/70 backdrop-blur-md rounded-full shadow-[0_8px_30px_rgba(197,160,89,0.2)] flex items-center justify-center border border-brand-gold/50 text-brand-mocha hover:scale-105 transition-all duration-300"
+        className="fixed top-6 right-6 z-50 w-12 sm:w-14 h-12 sm:h-14 bg-white/70 backdrop-blur-md rounded-full shadow-[0_8px_30px_rgba(183,110,121,0.2)] flex items-center justify-center border border-brand-gold/50 text-brand-mocha hover:scale-105 transition-all duration-300"
       >
         {isMusicPlaying ? <Music className="w-5 h-5 sm:w-6 sm:h-6" /> : <VolumeX className="w-5 h-5 sm:w-6 sm:h-6" />}
       </motion.button>
 
-      <Hero />
+      <Hero guestName={guestName} />
       <DecorativeDivider />
       
-      <div className="py-20 sm:py-28 bg-gradient-to-b from-white/90 via-brand-champagne/90 to-white/90 relative inner-border-gold m-4 sm:m-8 rounded-[2rem]">
+      <div className="py-8 sm:py-12 bg-gradient-to-b from-white/90 via-brand-champagne/90 to-white/90 relative inner-border-gold m-4 sm:m-8 rounded-[2rem]">
         <CoupleDetails />
       </div>
 
       <DecorativeDivider />
 
-      <div className="py-20 sm:py-28 bg-white/80 relative">
+      <div className="py-8 sm:py-12 bg-white/80 relative">
         <CeremonyDetails />
       </div>
 
       <DecorativeDivider />
 
-      <div className="py-20 sm:py-28 bg-gradient-to-b from-white/80 via-brand-champagne/90 to-white/80 relative inner-border-gold m-4 sm:m-8 rounded-[2rem]">
+      <div className="py-8 sm:py-12 bg-gradient-to-b from-white/80 via-brand-champagne/90 to-white/80 relative inner-border-gold m-4 sm:m-8 rounded-[2rem]">
         <Location />
       </div>
 
       <DecorativeDivider />
 
-      <div className="py-20 sm:py-28 bg-white/80 relative">
+      <div className="py-8 sm:py-12 bg-white/80 relative">
         <Timeline />
       </div>
 
       <DecorativeDivider />
 
-      <div className="py-20 sm:py-28 bg-gradient-to-b from-white/80 via-brand-champagne/90 to-white/80 relative inner-border-gold m-4 sm:m-8 rounded-[2rem]">
+      <div className="py-8 sm:py-12 bg-gradient-to-b from-white/80 via-brand-champagne/90 to-white/80 relative inner-border-gold m-4 sm:m-8 rounded-[2rem]">
         <Gallery />
       </div>
 
       <DecorativeDivider />
 
-      <div className="py-20 sm:py-28 bg-white/80 relative">
+      <div className="py-8 sm:py-12 bg-white/80 relative">
           <div className="max-w-6xl mx-auto px-6 mb-12 text-center">
             <span className="text-brand-mocha uppercase tracking-[0.4em] text-[10px] sm:text-[11px] font-bold drop-shadow-sm">
               The Wait Is Almost Over
@@ -123,13 +124,13 @@ export default function App() {
 
       <DecorativeDivider />
 
-      <div className="py-20 sm:py-28 bg-brand-champagne/90 relative inner-border-gold m-4 sm:m-8 rounded-[2rem]">
-        <RSVPForm />
+      <div className="py-8 sm:py-12 bg-brand-champagne/90 relative inner-border-gold m-4 sm:m-8 rounded-[2rem]">
+        <RSVPForm guestName={guestName} />
       </div>
 
       <DecorativeDivider />
 
-      <div className="py-20 sm:py-28 bg-gradient-to-b from-brand-champagne/80 to-white/90 relative">
+      <div className="py-8 sm:py-12 bg-gradient-to-b from-brand-champagne/80 to-white/90 relative">
         <WishesSection />
       </div>
 
@@ -137,9 +138,9 @@ export default function App() {
       <footer className="py-12 bg-white/90 border-t border-brand-gold/20 text-center relative overflow-hidden mt-6">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-brand-gold/10 blur-[80px] rounded-full pointer-events-none" />
         <Heart className="w-6 h-6 mx-auto mb-6 text-brand-gold fill-brand-gold/20" />
-        <p className="font-display text-4xl sm:text-5xl text-brand-mocha mb-2">Eleanor & Alexander</p>
+        <p className="font-display text-4xl sm:text-5xl text-brand-mocha mb-2">{WEDDING.brideName} & {WEDDING.groomName}</p>
         <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.4em] font-sans text-brand-sand font-semibold block mb-8">
-          March 22, 2027
+          {WEDDING.dateLabel}
         </span>
       </footer>
     </div>
