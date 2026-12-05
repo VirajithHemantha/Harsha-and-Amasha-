@@ -19,12 +19,14 @@ export const Hero: React.FC<{ guestName?: string | null }> = ({ guestName }) => 
         className="absolute inset-0 z-0 origin-center"
         style={{ y: y1, scale }}
       >
-        <img
-          src="/images/couple/couple-walk.jpg"
-          alt={`${WEDDING.groomName} and ${WEDDING.brideName}`}
-          className="w-full h-full object-cover opacity-90"
-          style={{ objectPosition: 'center 35%' }}
-        />
+        <picture>
+          <source media="(min-width: 768px)" srcSet="/images/couple/couple-sunset.jpg" />
+          <img
+            src="/images/couple/couple-walk.jpg"
+            alt={`${WEDDING.groomName} and ${WEDDING.brideName}`}
+            className="w-full h-full object-cover object-[50%_30%] md:object-[45%_35%] opacity-90"
+          />
+        </picture>
         {/* Soft elegant gradient overlays to ensure text readability & premium feel */}
         <div className="absolute inset-0 bg-gradient-to-t from-white via-white/30 to-white/50" />
         <div className="absolute inset-0 bg-gradient-to-b from-brand-gold/15 via-transparent to-brand-gold/10 mix-blend-overlay" />

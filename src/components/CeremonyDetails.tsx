@@ -95,7 +95,7 @@ export const CeremonyDetails: React.FC = () => {
                   e.currentTarget.onerror = null; 
                 }}
                 alt={`${WEDDING.groomName} and ${WEDDING.brideName}`}
-                className="w-full h-full object-cover scale-[1.2] lg:scale-[1.15] object-[center_30%] transition-transform duration-[2s] ease-out group-hover:scale-[1.25] lg:group-hover:scale-[1.2]"
+                className="w-full h-full object-cover object-[92%_center] transition-transform duration-[2s] ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/5 pointer-events-none mix-blend-overlay opacity-opacity-70 group-hover:opacity-100 transition-opacity duration-1000" />
             </div>
