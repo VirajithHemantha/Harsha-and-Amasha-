@@ -11,5 +11,5 @@ export const WEDDING = {
   venueCity: 'Thalawathugoda',
   rsvpBy: '31st December 2026',
   // Google Apps Script Web App URL (RSVP + Wishes → Google Sheet)
-  scriptUrl: 'https://script.google.com/macros/s/AKfycbwS-9u5XfA-k9pvAZwoHvccWEXvSuxXhKxLkA9O3gjSHHFrJSh-fbkP5ToqeH-Xj0FAiQ/exec',
+  scriptUrl: 'https://script.google.com/macros/s/AKfycbzVVRJTYwxI0Wa9SMrWgznJytFhMsusOrm2hfH32blcAv2hagMGJdPnhlKZHnj3BtL7-w/exec',
 } as const;
